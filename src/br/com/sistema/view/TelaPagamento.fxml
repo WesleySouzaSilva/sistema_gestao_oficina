@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="480.0" prefWidth="600.0" style="-fx-background-color: #f0f4f8;" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.sistema.controll.TelaPagamento">
+
+   <children>
+
+      <!-- === CABEÇALHO === -->
+      <Rectangle fill="#1a5fa8" height="54.0" layoutX="0.0" layoutY="0.0" width="600.0" />
+      <Rectangle fill="#3a8fd4" height="4.0" layoutX="0.0" layoutY="0.0" width="600.0" />
+
+      <Label alignment="CENTER" layoutX="0.0" layoutY="13.0" prefWidth="600.0" style="-fx-text-fill: white; -fx-alignment: center;" text="Formas de Pagamento">
+         <font><Font name="MS Reference Sans Serif" size="18.0" /></font>
+      </Label>
+
+      <!-- === SEÇÃO: DETALHES DA O.S. === -->
+      <Rectangle fill="#dce8f5" height="26.0" layoutX="0.0" layoutY="64.0" width="600.0" />
+      <Rectangle fill="#1a5fa8" height="26.0" layoutX="0.0" layoutY="64.0" width="4.0" />
+      <Label layoutX="16.0" layoutY="68.0" style="-fx-text-fill: #1a5fa8;" text="Detalhes da Ordem de Serviço">
+         <font><Font name="MS Reference Sans Serif" size="12.0" /></font>
+      </Label>
+
+      <!-- Número OS -->
+      <Label layoutX="24.0" layoutY="106.0" text="Nº Ordem de Serviço :">
+         <font><Font name="MS Reference Sans Serif" size="12.0" /></font>
+      </Label>
+      <Label fx:id="lblnumeroOs" layoutX="196.0" layoutY="106.0" prefHeight="18.0" prefWidth="150.0" style="-fx-text-fill: #1a3a5c;">
+         <font><Font name="Times New Roman Bold" size="13.0" /></font>
+      </Label>
+
+      <!-- Grid cliente / veículo -->
+      <GridPane hgap="6.0" layoutX="24.0" layoutY="136.0" prefHeight="80.0" prefWidth="552.0" vgap="8.0">
+        <columnConstraints>
+            <ColumnConstraints halignment="LEFT" hgrow="NEVER" prefWidth="72.0" />
+            <ColumnConstraints hgrow="ALWAYS" prefWidth="200.0" />
+            <ColumnConstraints halignment="LEFT" hgrow="NEVER" prefWidth="70.0" />
+            <ColumnConstraints hgrow="ALWAYS" prefWidth="190.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="28.0" prefHeight="28.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="28.0" prefHeight="28.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <Label style="-fx-text-fill: #444444;" text="Cliente :"><font><Font name="MS Reference Sans Serif" size="12.0" /></font></Label>
+            <Label style="-fx-text-fill: #444444;" text="Cpf/Cnpj :" GridPane.rowIndex="1"><font><Font name="MS Reference Sans Serif" size="12.0" /></font></Label>
+            <Label style="-fx-text-fill: #444444;" text="Veículo :" GridPane.columnIndex="2"><font><Font name="MS Reference Sans Serif" size="12.0" /></font></Label>
+            <Label style="-fx-text-fill: #444444;" text="Placa :" GridPane.columnIndex="2" GridPane.rowIndex="1"><font><Font name="MS Reference Sans Serif" size="12.0" /></font></Label>
+
+            <Label fx:id="lblNomeCliente" prefHeight="18.0" prefWidth="200.0" style="-fx-text-fill: #1a3a5c;" GridPane.columnIndex="1"><font><Font name="Times New Roman Bold" size="13.0" /></font></Label>
+            <Label fx:id="lblCpfCnpj" prefHeight="18.0" prefWidth="200.0" style="-fx-text-fill: #1a3a5c;" GridPane.columnIndex="1" GridPane.rowIndex="1"><font><Font name="Times New Roman Bold" size="13.0" /></font></Label>
+            <Label fx:id="lblModeloVeiculo" prefHeight="18.0" prefWidth="190.0" style="-fx-text-fill: #1a3a5c;" GridPane.columnIndex="3"><font><Font name="Times New Roman Bold" size="13.0" /></font></Label>
+            <Label fx:id="lblPlacaVeiculo" prefHeight="18.0" prefWidth="180.0" style="-fx-text-fill: #1a3a5c;" GridPane.columnIndex="3" GridPane.rowIndex="1"><font><Font name="Times New Roman Bold" size="13.0" /></font></Label>
+         </children>
+      </GridPane>
+
+      <Separator layoutX="24.0" layoutY="228.0" prefWidth="552.0" />
+
+      <!-- === SEÇÃO: PAGAMENTO === -->
+      <Rectangle fill="#dce8f5" height="26.0" layoutX="0.0" layoutY="238.0" width="600.0" />
+      <Rectangle fill="#1a5fa8" height="26.0" layoutX="0.0" layoutY="238.0" width="4.0" />
+      <Label layoutX="16.0" layoutY="242.0" style="-fx-text-fill: #1a5fa8;" text="Dados do Pagamento">
+         <font><Font name="MS Reference Sans Serif" size="12.0" /></font>
+      </Label>
+
+      <!-- Tipo -->
+      <Label layoutX="24.0" layoutY="280.0" text="Tipo :">
+         <font><Font name="MS Reference Sans Serif" size="12.0" /></font>
+      </Label>
+      <ComboBox fx:id="cmbTipo" layoutX="66.0" layoutY="276.0" prefHeight="28.0" prefWidth="510.0" style="-fx-background-color: white; -fx-border-color: #b0c8e8; -fx-border-radius: 3; -fx-background-radius: 3;" />
+
+      <!-- Observações -->
+      <Label layoutX="23.0" layoutY="323.0" text="Observações :">
+         <font><Font name="MS Reference Sans Serif" size="12.0" /></font>
+      </Label>
+      <TextField fx:id="txtObservacoes" layoutX="113.0" layoutY="316.0" prefHeight="28.0" prefWidth="463.0" style="-fx-background-color: white; -fx-border-color: #b0c8e8; -fx-border-radius: 3; -fx-background-radius: 3;" />
+
+      <!-- Valor Total -->
+      <Label layoutX="23.0" layoutY="366.0" text="Valor Total :">
+         <font><Font name="MS Reference Sans Serif" size="12.0" /></font>
+      </Label>
+      <TextField fx:id="lblValorTotal" layoutX="104.0" layoutY="358.0" prefHeight="28.0" prefWidth="130.0" style="-fx-background-color: white; -fx-border-color: #b0c8e8; -fx-border-radius: 3; -fx-background-radius: 3; -fx-font-weight: bold; -fx-font-size: 13;" />
+
+      <!-- === RODAPÉ === -->
+      <Separator layoutX="0.0" layoutY="404.0" prefWidth="600.0" />
+      <Rectangle fill="#e8f0f9" height="74.0" layoutX="0.0" layoutY="406.0" width="600.0" />
+
+      <Button fx:id="btnConfirmar" layoutX="240.0" layoutY="425.0" mnemonicParsing="false" prefHeight="32.0" prefWidth="120.0" style="-fx-background-color: #1a5fa8; -fx-text-fill: white; -fx-background-radius: 4; -fx-cursor: hand; -fx-font-size: 13;" text="Confirmar">
+         <graphic>
+            <ImageView fitHeight="15.0" fitWidth="18.0">
+               <image>
+                  <Image url="@../icones/icon/rebote.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+
+   </children>
+</AnchorPane>
