@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.19.1.final using JasperReports Library version 6.19.1-867c00bf88cd4d784d404379d6c05e1b419e8a4c  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Blank_A4" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="143137ef-ff84-4b07-adbb-d33153a0bc2d">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<parameter name="listaServico" class="java.util.Collection"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="dataInicial" class="java.lang.String"/>
+	<field name="dataFinal" class="java.lang.String"/>
+	<field name="descricao" class="java.lang.String"/>
+	<field name="qtde" class="java.lang.String"/>
+	<field name="valorUnitario" class="java.lang.String"/>
+	<field name="valorTotal" class="java.lang.String"/>
+	<field name="ordemServico" class="java.lang.String"/>
+	<field name="valorTotalPecas" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="140" splitType="Stretch">
+			<textField>
+				<reportElement x="120" y="80" width="100" height="20" uuid="3753a837-929b-4a60-9bac-874d15b75606"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dataInicial}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="20" y="80" width="100" height="20" uuid="bc8f9cce-e83f-49f7-9445-c1ec5ef6623e"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Data Inicio :]]></text>
+			</staticText>
+			<image>
+				<reportElement x="20" y="10" width="69" height="59" uuid="1aa27ced-5f3f-4040-aa1e-e02313eef8de"/>
+				<imageExpression><![CDATA["C:/OrdemServico/sistema/imagens/W2.png"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="147" y="10" width="261" height="50" uuid="7b2c8c2f-f2b5-432b-9b04-9b241d3c16be"/>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="26"/>
+				</textElement>
+				<text><![CDATA[Relatório Peças]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="340" y="80" width="100" height="20" uuid="c23a26fe-122e-4e3e-b03d-d624b51a09f2"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Data Final :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="440" y="80" width="100" height="20" uuid="e0776bc6-d5d1-42bc-96cf-b08163987247"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="11" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dataFinal}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="110" width="260" height="30" uuid="764d41d9-af5f-4113-b762-7205130f8931"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Descrição]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="260" y="110" width="70" height="30" uuid="644c3ce2-bd2b-4ee2-83ce-356d1100d024">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a590c9a3-50d4-4e2e-bfe2-27f75b18e85c"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Qtde]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="330" y="110" width="80" height="30" uuid="a41de4d6-b95b-48f7-8ef7-875f8108a7de">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="4ba0345b-b852-4f21-baff-348407976e86"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Valor Unitario]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="410" y="110" width="70" height="30" uuid="6d0e9f80-d371-490b-bfd3-d4a857773605">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="4ba0345b-b852-4f21-baff-348407976e86"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Valor Total]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="480" y="110" width="74" height="30" uuid="11a2f174-fb16-4a6a-a695-fb655e972535">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="18020659-6127-4f04-b060-5b25c4258a3d"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Numero O.S]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="30" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="260" height="30" uuid="d7e729cd-31fd-4a39-96e4-b4a874962e37"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{descricao}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="260" y="0" width="70" height="30" uuid="92bd3458-6c2a-41a8-a772-989574155ce1">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="eb254e1c-c7f3-4162-a2ae-67ae9f99c8b9"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{qtde}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="330" y="0" width="80" height="30" uuid="5a943e82-9e70-4ee7-bfea-625231b9c076">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="4ba0345b-b852-4f21-baff-348407976e86"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{valorUnitario}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="410" y="0" width="70" height="30" uuid="b6c283f9-0dba-4762-9695-51f1a3cd0260">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="68efd0b4-70a0-4a94-9aa8-ac510c7e3c04"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{valorTotal}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="480" y="0" width="74" height="30" uuid="cdd5cf1c-70f2-4948-9759-5748deff90df">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="18020659-6127-4f04-b060-5b25c4258a3d"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ordemServico}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="81" splitType="Stretch">
+			<textField>
+				<reportElement x="412" y="10" width="140" height="30" uuid="e89b69e2-b55e-41fb-8440-f15f75ce6388"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="13"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{valorTotalPecas}]]></textFieldExpression>
+			</textField>
+			<frame>
+				<reportElement mode="Opaque" x="2" y="70" width="550" height="3" forecolor="#736E67" backcolor="#F2EBDF" uuid="848897ca-7046-4c5d-b935-b74aca66ff89"/>
+			</frame>
+			<staticText>
+				<reportElement x="292" y="10" width="120" height="30" uuid="0f488698-c656-4634-9c3a-0646f2632332"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Valor Total de Peças :]]></text>
+			</staticText>
+		</band>
+	</summary>
+</jasperReport>
