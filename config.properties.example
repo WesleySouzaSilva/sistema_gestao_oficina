@@ -1,0 +1,4 @@
+# Copie para config.properties (ao lado do .jar) e preencha.
+db.nome=sistema_os
+db.usuario=usuario_do_banco
+db.senha=sua_senha
