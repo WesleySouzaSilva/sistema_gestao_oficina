@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.Reflection?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="424.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.sistema.controll.TelaEditarDespesas">
+   <children>
+      <ImageView fitHeight="437.0" fitWidth="600.0" layoutY="-13.0">
+         <image>
+            <Image url="@../icones/icon/fundo.png" />
+         </image>
+      </ImageView>
+      <GridPane layoutX="34.0" layoutY="75.0" prefHeight="230.0" prefWidth="517.0">
+         <columnConstraints>
+            <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="267.0" minWidth="0.0" prefWidth="166.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="419.0" minWidth="10.0" prefWidth="351.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+         <children>
+            <Label text="Descrição Despesa :" GridPane.rowIndex="1">
+               <font>
+                  <Font name="MS Reference Sans Serif" size="13.0" />
+               </font>
+            </Label>
+            <TextField fx:id="txtFornecedor" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label text="Valor Total Despesa :" GridPane.rowIndex="2">
+               <font>
+                  <Font name="MS Reference Sans Serif" size="13.0" />
+               </font>
+            </Label>
+            <TextField fx:id="txtValorTotalNota" prefHeight="26.0" prefWidth="319.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <Label text="Data da Vencimento  :" GridPane.rowIndex="3">
+               <font>
+                  <Font name="MS Reference Sans Serif" size="13.0" />
+               </font>
+            </Label>
+            <DatePicker fx:id="txtDataCompra" prefHeight="25.0" prefWidth="134.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <Label text="Tipo Despesa :">
+               <font>
+                  <Font name="MS Reference Sans Serif" size="13.0" />
+               </font>
+            </Label>
+            <ComboBox fx:id="cmbTipo" prefHeight="25.0" prefWidth="352.0" GridPane.columnIndex="1" />
+         </children>
+      </GridPane>
+      <Button fx:id="btnCancelar" layoutX="375.0" layoutY="350.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="110.0" text="Cancelar">
+         <graphic>
+            <ImageView fitHeight="15.0" fitWidth="20.0">
+               <image>
+                  <Image url="@../icones/icon/multiplicar.png" />
+               </image>
+            </ImageView>
+         </graphic>
+         <effect>
+            <Reflection />
+         </effect>
+      </Button>
+      <Button fx:id="btnConfirmar" layoutX="116.0" layoutY="350.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="110.0" text="Confirmar">
+         <graphic>
+            <ImageView fitHeight="14.0" fitWidth="22.0">
+               <image>
+                  <Image url="@../icones/icon/rebote.png" />
+               </image>
+            </ImageView>
+         </graphic>
+         <effect>
+            <Reflection />
+         </effect>
+      </Button>
+      <Label layoutX="179.0" layoutY="14.0" prefHeight="30.0" prefWidth="226.0" text="Editar dados da Despesa">
+         <font>
+            <Font name="MS Reference Sans Serif" size="18.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>

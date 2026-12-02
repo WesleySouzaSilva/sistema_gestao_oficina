@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="620.0" prefWidth="700.0" style="-fx-background-color: #f0f4f8;" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.sistema.controll.TelaDespesasParceladas">
+
+   <children>
+
+      <!-- === CABEÇALHO === -->
+      <Rectangle fill="#1a5fa8" height="54.0" layoutX="0.0" layoutY="0.0" width="700.0" />
+      <Rectangle fill="#3a8fd4" height="4.0" layoutX="0.0" layoutY="0.0" width="700.0" />
+
+      <Label alignment="CENTER" layoutX="0.0" layoutY="13.0" prefWidth="700.0" style="-fx-text-fill: white; -fx-alignment: center;" text="Despesa Parcelada">
+         <font><Font name="MS Reference Sans Serif" size="18.0" /></font>
+      </Label>
+
+      <!-- === SEÇÃO: DADOS DA DESPESA === -->
+      <Rectangle fill="#dce8f5" height="26.0" layoutX="0.0" layoutY="64.0" width="700.0" />
+      <Rectangle fill="#1a5fa8" height="26.0" layoutX="0.0" layoutY="64.0" width="4.0" />
+      <Label layoutX="16.0" layoutY="68.0" style="-fx-text-fill: #1a5fa8;" text="Dados da Despesa">
+         <font><Font name="MS Reference Sans Serif" size="12.0" /></font>
+      </Label>
+
+      <!-- Linha 1: Descrição -->
+      <Label layoutX="24.0" layoutY="102.0" text="Descrição:">
+         <font><Font name="MS Reference Sans Serif" size="12.0" /></font>
+      </Label>
+      <TextField fx:id="txtDescricao" layoutX="90.0" layoutY="98.0" prefHeight="28.0" prefWidth="580.0" promptText="Descrição da despesa..." style="-fx-background-color: white; -fx-border-color: #b0c8e8; -fx-border-radius: 3; -fx-background-radius: 3;">
+         <font><Font name="Arial" size="12.0" /></font>
+      </TextField>
+
+      <!-- Linha 2: Tipo -->
+      <Label layoutX="24.0" layoutY="141.0" text="Tipo:">
+         <font><Font name="MS Reference Sans Serif" size="12.0" /></font>
+      </Label>
+      <ComboBox fx:id="cmbTipo" layoutX="60.0" layoutY="134.0" prefHeight="28.0" prefWidth="220.0" style="-fx-background-color: white; -fx-border-color: #b0c8e8; -fx-border-radius: 3; -fx-background-radius: 3;" />
+
+      <!-- Linha 2: Valor Parcela -->
+      <Label layoutX="300.0" layoutY="141.0" text="Valor Parc.:">
+         <font><Font name="MS Reference Sans Serif" size="12.0" /></font>
+      </Label>
+      <TextField fx:id="txtValorParcela" layoutX="375.0" layoutY="134.0" prefHeight="28.0" prefWidth="120.0" promptText="0,00" style="-fx-background-color: white; -fx-border-color: #b0c8e8; -fx-border-radius: 3; -fx-background-radius: 3;">
+         <font><Font name="Arial" size="12.0" /></font>
+      </TextField>
+
+      <!-- Linha 2: Qtd Parcelas -->
+      <Label layoutX="520.0" layoutY="141.0" text="Qtd. Parc.:">
+         <font><Font name="MS Reference Sans Serif" size="12.0" /></font>
+      </Label>
+      <TextField fx:id="txtQtdParcelas" layoutX="590.0" layoutY="134.0" prefHeight="28.0" prefWidth="80.0" promptText="0" style="-fx-background-color: white; -fx-border-color: #b0c8e8; -fx-border-radius: 3; -fx-background-radius: 3;">
+         <font><Font name="Arial" size="12.0" /></font>
+      </TextField>
+
+      <!-- Linha 3: Data 1ª Parcela -->
+      <Label layoutX="24.0" layoutY="178.0" text="Data 1ª Parcela:">
+         <font><Font name="MS Reference Sans Serif" size="12.0" /></font>
+      </Label>
+      <DatePicker fx:id="txtDataPrimeiraParcela" layoutX="130.0" layoutY="170.0" prefHeight="28.0" prefWidth="140.0" />
+
+      <!-- Botão Gerar Parcelas -->
+      <Button fx:id="btnGerarParcelas" layoutX="290.0" layoutY="170.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="130.0" style="-fx-background-color: #1a5fa8; -fx-text-fill: white; -fx-background-radius: 4; -fx-cursor: hand;" text="Gerar Parcelas">
+         <font><Font name="MS Reference Sans Serif" size="12.0" /></font>
+      </Button>
+
+      <Separator layoutX="24.0" layoutY="210.0" prefWidth="652.0" />
+
+      <!-- === SEÇÃO: PARCELAS === -->
+      <Rectangle fill="#dce8f5" height="26.0" layoutX="0.0" layoutY="220.0" width="700.0" />
+      <Rectangle fill="#1a5fa8" height="26.0" layoutX="0.0" layoutY="220.0" width="4.0" />
+      <Label layoutX="16.0" layoutY="224.0" style="-fx-text-fill: #1a5fa8;" text="Parcelas Geradas">
+         <font><Font name="MS Reference Sans Serif" size="12.0" /></font>
+      </Label>
+
+      <!-- Tabela de Parcelas -->
+      <TableView fx:id="tblParcelas" layoutX="24.0" layoutY="255.0" prefHeight="180.0" prefWidth="652.0">
+         <columns>
+            <TableColumn fx:id="colNumero" prefWidth="80.0" text="Parcela" />
+            <TableColumn fx:id="colData" prefWidth="180.0" text="Data Vencimento" />
+            <TableColumn fx:id="colValor" prefWidth="150.0" text="Valor" />
+            <TableColumn fx:id="colDescricao" prefWidth="242.0" text="Descrição" />
+         </columns>
+      </TableView>
+
+      <!-- Campos de Edição -->
+      <Label layoutX="24.0" layoutY="448.0" text="Data:">
+         <font><Font name="MS Reference Sans Serif" size="12.0" /></font>
+      </Label>
+      <TextField fx:id="txtEditarData" layoutX="60.0" layoutY="444.0" prefHeight="28.0" prefWidth="120.0" promptText="dd/MM/yyyy" style="-fx-background-color: white; -fx-border-color: #b0c8e8; -fx-border-radius: 3; -fx-background-radius: 3;">
+         <font><Font name="Arial" size="12.0" /></font>
+      </TextField>
+
+      <Label layoutX="200.0" layoutY="448.0" text="Valor:">
+         <font><Font name="MS Reference Sans Serif" size="12.0" /></font>
+      </Label>
+      <TextField fx:id="txtEditarValor" layoutX="240.0" layoutY="444.0" prefHeight="28.0" prefWidth="120.0" promptText="0,00" style="-fx-background-color: white; -fx-border-color: #b0c8e8; -fx-border-radius: 3; -fx-background-radius: 3;">
+         <font><Font name="Arial" size="12.0" /></font>
+      </TextField>
+
+      <Button fx:id="btnAtualizarParcela" layoutX="380.0" layoutY="444.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="110.0" style="-fx-background-color: #ed8936; -fx-text-fill: white; -fx-background-radius: 4; -fx-cursor: hand;" text="Atualizar">
+         <font><Font name="MS Reference Sans Serif" size="12.0" /></font>
+      </Button>
+
+      <!-- === RODAPÉ === -->
+      <Separator layoutX="0.0" layoutY="490.0" prefWidth="700.0" />
+      <Rectangle fill="#e8f0f9" height="130.0" layoutX="0.0" layoutY="490.0" width="700.0" />
+
+      <Button fx:id="btnCancelar" layoutX="180.0" layoutY="540.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="120.0" style="-fx-background-color: #718096; -fx-text-fill: white; -fx-background-radius: 4; -fx-cursor: hand;" text="Cancelar">
+         <graphic>
+            <ImageView fitHeight="15.0" fitWidth="20.0">
+               <image>
+                  <Image url="@../icones/icon/multiplicar.png" />
+               </image>
+            </ImageView>
+         </graphic>
+         <font><Font name="MS Reference Sans Serif" size="12.0" /></font>
+      </Button>
+
+      <Button fx:id="btnConfirmar" layoutX="400.0" layoutY="540.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="120.0" style="-fx-background-color: #1a5fa8; -fx-text-fill: white; -fx-background-radius: 4; -fx-cursor: hand;" text="Confirmar">
+         <graphic>
+            <ImageView fitHeight="14.0" fitWidth="22.0">
+               <image>
+                  <Image url="@../icones/icon/rebote.png" />
+               </image>
+            </ImageView>
+         </graphic>
+         <font><Font name="MS Reference Sans Serif" size="12.0" /></font>
+      </Button>
+
+   </children>
+</AnchorPane>

@@ -1,0 +1,800 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Orcamento" pageWidth="595" pageHeight="842" columnWidth="551" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="ced95029-b569-4027-895c-af2843a4e088">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<style name="Title" fontName="Times New Roman" fontSize="50" isBold="true"/>
+	<style name="SubTitle" forecolor="#736343" fontName="Arial" fontSize="18"/>
+	<style name="Column header" forecolor="#666666" fontName="Arial" fontSize="12" isBold="true"/>
+	<style name="Detail" fontName="Arial" fontSize="12"/>
+	<style name="Row" mode="Transparent">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+			<style backcolor="#E6DAC3"/>
+		</conditionalStyle>
+	</style>
+	<parameter name="ladoEsquerdo" class="java.awt.Image"/>
+	<parameter name="frente" class="java.awt.Image"/>
+	<parameter name="teto" class="java.awt.Image"/>
+	<parameter name="tras" class="java.awt.Image"/>
+	<parameter name="listaPecas" class="java.util.List"/>
+	<parameter name="listaServico" class="java.util.List"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="numero" class="java.lang.String"/>
+	<field name="responsavel" class="java.lang.String"/>
+	<field name="status" class="java.lang.String"/>
+	<field name="data_entrada" class="java.lang.String"/>
+	<field name="data_saida" class="java.lang.String"/>
+	<field name="nomePessoa" class="java.lang.String"/>
+	<field name="cpfCnpjPessoa" class="java.lang.String"/>
+	<field name="enderecoPessoa" class="java.lang.String"/>
+	<field name="bairroPessoa" class="java.lang.String"/>
+	<field name="numeroPessoa" class="java.lang.String"/>
+	<field name="estadoPessoa" class="java.lang.String"/>
+	<field name="cidadePessoa" class="java.lang.String"/>
+	<field name="telefonePessoa" class="java.lang.String"/>
+	<field name="emailPessoa" class="java.lang.String"/>
+	<field name="cepPessoa" class="java.lang.String"/>
+	<field name="marca" class="java.lang.String"/>
+	<field name="modelo" class="java.lang.String"/>
+	<field name="cor" class="java.lang.String"/>
+	<field name="ano" class="java.lang.String"/>
+	<field name="placa" class="java.lang.String"/>
+	<field name="chassis" class="java.lang.String"/>
+	<field name="km" class="java.lang.String"/>
+	<field name="combustivel" class="java.lang.String"/>
+	<field name="codigo" class="java.lang.String"/>
+	<field name="produto" class="java.lang.String"/>
+	<field name="qtde" class="java.lang.String"/>
+	<field name="valor_unitario" class="java.lang.String"/>
+	<field name="valor_total" class="java.lang.String"/>
+	<field name="servico" class="java.lang.String"/>
+	<field name="descricao" class="java.lang.String"/>
+	<field name="valor" class="java.lang.String"/>
+	<field name="valorPecas" class="java.lang.String"/>
+	<field name="valorServico" class="java.lang.String"/>
+	<field name="valorTotal" class="java.lang.String"/>
+	<field name="observacao" class="java.lang.String"/>
+	<field name="nomeEmpresa" class="java.lang.String"/>
+	<field name="cnpjEmpresa" class="java.lang.String"/>
+	<field name="enderecoEmpresa" class="java.lang.String"/>
+	<field name="bairroEmpresa" class="java.lang.String"/>
+	<field name="numeroEmpresa" class="java.lang.String"/>
+	<field name="estadoEmpresa" class="java.lang.String"/>
+	<field name="cidadeEmpresa" class="java.lang.String"/>
+	<field name="telefoneEmpresa" class="java.lang.String"/>
+	<field name="emailEmpresa" class="java.lang.String"/>
+	<field name="cepEmpresa" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="410" splitType="Stretch">
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="0" width="551" height="92" uuid="c5581d3f-9e6c-46b8-b1f4-303994c28c6d"/>
+				<graphicElement>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="160" y="17" width="230" height="40" uuid="8b71472e-64a8-4375-b1fd-07fb40d410c6"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="28" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Orçamento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="400" y="17" width="49" height="18" uuid="e1f2daa7-0bc7-4093-aca6-063a331625f9"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Numero : ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="45" y="70" width="80" height="18" uuid="73650633-1271-4794-b09a-aeea80992f04"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Data Entrada :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="290" y="70" width="91" height="18" uuid="0ce09ac2-18f8-404c-a8ac-5a7d0666d671"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Data Prometida :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="400" y="42" width="48" height="15" uuid="e67adf12-94bb-4a8c-84e6-0c87c76f315f"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+					<paragraph lineSpacing="1_1_2"/>
+				</textElement>
+				<text><![CDATA[Situação :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="451" y="17" width="87" height="18" uuid="a7fd6751-55c0-43c4-8a8e-2a252c51a5d1"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{numero}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="449" y="42" width="90" height="15" uuid="af720e45-95ce-4c90-820f-0629ddd7dfb9"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{status}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="125" y="70" width="100" height="18" uuid="87ec01af-4160-4ef0-8195-50a40e4ea123"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{data_entrada}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="380" y="70" width="100" height="18" uuid="dd32f98e-92dc-43fc-8131-12a7d5f9b731"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle" rotation="None" markup="html">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{data_saida}]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="14" y="7" width="146" height="61" uuid="b9418366-4719-4502-89e7-a8748b7d7efb"/>
+				<imageExpression><![CDATA["C:/OrdemServico/sistema/imagens/W2.png"]]></imageExpression>
+			</image>
+			<rectangle>
+				<reportElement x="0" y="92" width="551" height="100" uuid="b9b07713-4535-4874-b1d2-bb82f66a19bd"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#3D3D3D"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="92" width="152" height="20" uuid="8b45dc44-8b58-4f04-9d59-472c50b806e2"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="14"/>
+				</textElement>
+				<text><![CDATA[Dados da Empresa]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="60" y="112" width="271" height="19" uuid="3e6810b7-2fb1-42d4-803e-886213010760"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nomeEmpresa}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="1" y="112" width="59" height="19" uuid="39ea7ccc-2e5f-4be8-a9e1-d6574818a210"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nome :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="131" width="60" height="20" uuid="ef63eb41-6b53-41f7-9ead-a6bbd0f9ba0b"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Endereço :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="60" y="131" width="210" height="20" uuid="0d776037-5e04-4385-bff4-30c2195316e0"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{enderecoEmpresa}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="270" y="131" width="50" height="20" uuid="e1998671-f62e-4dd7-8f75-f13ee63e8961"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Bairro :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="320" y="131" width="120" height="20" uuid="f474cfbb-91ac-4f14-a158-19f2ce5e8a13"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{bairroEmpresa}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="371" y="112" width="154" height="19" uuid="f93ceb70-3761-46d1-95fc-758540b656b8"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cnpjEmpresa}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="331" y="112" width="40" height="19" uuid="ecad4b9f-be7d-402d-a996-3ade931f00f1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cnpj:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="440" y="131" width="55" height="20" uuid="ee790c92-ce33-4d6d-97e3-1a2c793ed341"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Numero :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="495" y="131" width="53" height="20" uuid="46226e77-a5dc-413d-ba1c-d6089e5c3055"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{numeroEmpresa}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="481" y="151" width="68" height="21" uuid="d3425974-288a-44e4-8f83-bead8c50ed84"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cepEmpresa}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="449" y="151" width="32" height="21" uuid="8470b328-2960-410a-bd5c-3f3e805a1e84"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cep :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="260" y="172" width="238" height="20" uuid="101eee2f-f553-4272-91fc-65bbe3a56553"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{emailEmpresa}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="261" y="151" width="188" height="21" uuid="7a82036d-f541-4bb0-ba5d-908607d9bfe7"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cidadeEmpresa}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="209" y="151" width="52" height="21" uuid="623baab9-3892-4e22-9323-8aa6e9afd0a6"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cidade :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="210" y="172" width="50" height="20" uuid="2e1d2573-d429-4e55-9e8a-8ca2c673f80d"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Email :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="60" y="172" width="149" height="20" uuid="73107027-6e5f-4954-b590-7b53e6f6bfa8"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{telefoneEmpresa}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="51" y="151" width="158" height="21" uuid="418d7cb0-1954-478c-a303-e9045e7a096a"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{estadoEmpresa}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="1" y="151" width="50" height="21" uuid="0214af46-633f-493e-92ed-b39db5294ab9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Estado :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="172" width="60" height="20" uuid="851f617e-bdca-450a-8dce-df02b5822ef2"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Telefone :]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="0" y="190" width="551" height="106" uuid="928b1347-765f-45c2-ac80-faa850432ffe"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#5C5A5A"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="190" width="152" height="24" uuid="58123f09-1feb-4388-820f-e2a2506abdb6"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="14"/>
+				</textElement>
+				<text><![CDATA[Dados do Cliente]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="40" y="214" width="220" height="19" uuid="9a532540-a3a7-4b37-9283-37e710debb52"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nomePessoa}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="60" y="233" width="200" height="20" uuid="14ef6fbd-cb99-4cbc-ad92-4f1d96f3b7d1"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{enderecoPessoa}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="233" width="60" height="20" uuid="0dac7503-7740-482d-a4a8-fec0d8418a50"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Endereço :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1" y="214" width="39" height="19" uuid="bca62c13-53fa-4545-a434-42571dca5bbb"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nome :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="253" width="50" height="22" uuid="f58be4fd-27bf-429d-9ca0-6fca687a370a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Estado :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="50" y="253" width="154" height="22" uuid="a2e4acb8-09b2-4daf-b6b8-247757a2624f"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{estadoPessoa}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="60" y="275" width="91" height="20" uuid="53ea0d2d-4b26-42bf-8358-a7985486d92b"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{telefonePessoa}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="275" width="60" height="20" uuid="0a2da136-f997-4a6e-a41e-e5872f87d9ba"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Telefone :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="176" y="275" width="50" height="20" uuid="2f580df7-00a5-4f4e-8432-b1b7b301a76a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Email :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="226" y="275" width="189" height="20" uuid="c4e26b6c-0588-4dff-8076-cf77aca92ecd"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{emailPessoa}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="209" y="253" width="52" height="22" uuid="89b01ec0-9f2f-43f2-905e-2ac5cad2a3dd"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cidade :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="261" y="253" width="160" height="22" uuid="74794266-582b-47d0-aad1-0480512a7742"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cidadePessoa}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="270" y="233" width="50" height="20" uuid="962969a3-0a23-44ab-92f7-193a596e937b"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Bairro :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="320" y="233" width="113" height="20" uuid="e48223fa-b9f5-40f0-bcc1-46089865ad73"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{bairroPessoa}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="340" y="214" width="60" height="19" uuid="5c90c5dc-5cae-4070-890f-b00152ace50d"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cpf/Cnpj :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="400" y="214" width="138" height="19" uuid="9d13a9f3-2e23-46ef-bf79-dcddc09e19dd"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cpfCnpjPessoa}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="492" y="233" width="58" height="20" uuid="cdc74670-3c52-428a-9373-e215566a947c"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{numeroPessoa}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="449" y="275" width="99" height="21" uuid="83601412-73f9-453e-9bcb-f15452c4f827"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cepPessoa}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="417" y="275" width="32" height="21" uuid="1c826296-911d-4e65-983e-67fd416bc11a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cep :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="437" y="233" width="55" height="20" uuid="982b10bd-a2d0-4466-b5b2-037b933c027a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Numero :]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="0" y="295" width="551" height="65" uuid="494864ff-557d-48a6-8c34-4210bec7d7e3"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#5C5A5A"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="1" y="293" width="152" height="24" uuid="841d97b7-9b2d-4c2f-b0b8-f76ebfa36202"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="14"/>
+				</textElement>
+				<text><![CDATA[Dados do Veiculo]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="291" y="317" width="30" height="20" uuid="da9ef7ae-68de-4625-a750-3f21a827dfe7"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{marca}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="241" y="317" width="50" height="20" uuid="9e94ad89-bfd9-40cb-9260-904d2aebf64f"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Motor  :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1" y="337" width="38" height="18" uuid="5c9320bb-7e44-465a-b4ad-c872a0dac82d"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Placa :]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="39" y="337" width="63" height="18" uuid="3bf0edbe-998a-4155-9d3d-e21f437a586e"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{placa}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="104" y="337" width="50" height="18" uuid="2450cb41-5d16-4dfc-bc5b-8bce66152dc6"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Chassis :]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="154" y="337" width="94" height="18" uuid="cd285be6-d8c4-4cb2-b787-fe6351ebd8c0"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{chassis}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="317" width="51" height="20" uuid="5864db1c-f1fc-4858-9497-a97055ede55c"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Modelo :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="51" y="317" width="190" height="20" uuid="fc194719-4ffa-4c5b-b80f-11862854c4ed"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{modelo}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="279" y="337" width="74" height="18" uuid="da90b596-56e2-4cef-944c-6906390d22fd"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{km}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="249" y="337" width="30" height="18" uuid="280de43b-3fad-491b-b9f4-6687c464de11"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Km :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="321" y="317" width="29" height="20" uuid="b56c48b9-43a8-4143-80c9-a5149cd1bf1e"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cor :]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="350" y="317" width="100" height="20" uuid="8a792f46-498d-4f5c-b4d2-e9ad4478cd20"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cor}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="352" y="337" width="80" height="18" uuid="e5ec3cf5-c7a1-40b8-988a-17ed31ce627f"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Combustivel :]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="432" y="337" width="116" height="18" uuid="e3c07020-97f3-435b-8e8d-7c3246fb9cfc"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{combustivel}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="482" y="317" width="68" height="20" uuid="0e9e542e-4881-423f-b68d-d6e5f96eb285"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ano}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="452" y="317" width="30" height="20" uuid="6fb97642-273e-474a-926d-fd9c160cc4c5"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Ano :]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="0" y="359" width="551" height="47" uuid="538f6d6e-bb16-4b98-97e9-6248f64b014d"/>
+				<graphicElement>
+					<pen lineColor="#5C5A5A"/>
+				</graphicElement>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement x="102" y="360" width="449" height="46" uuid="dcba0596-f40e-4dcb-b266-d354e038bb15"/>
+				<textElement verticalAlignment="Top">
+					<font fontName="Times New Roman" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{observacao}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="8" y="360" width="94" height="19" uuid="0e34ddd8-3b26-48c3-a122-d2bc01c68b3f"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="12"/>
+				</textElement>
+				<text><![CDATA[Observação Orçamento :]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="92" splitType="Stretch">
+			<printWhenExpression><![CDATA[$V{PAGE_NUMBER} > 1]]></printWhenExpression>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="0" width="551" height="92" uuid="c5581d3f-9e6c-46b8-b1f4-303994c28c6d"/>
+				<graphicElement>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="128" y="17" width="262" height="40" uuid="8b71472e-64a8-4375-b1fd-07fb40d410c6"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="28" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Orçamento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="400" y="17" width="49" height="18" uuid="e1f2daa7-0bc7-4093-aca6-063a331625f9"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Numero : ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="45" y="70" width="80" height="18" uuid="73650633-1271-4794-b09a-aeea80992f04"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Data Entrada :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="290" y="70" width="91" height="18" uuid="0ce09ac2-18f8-404c-a8ac-5a7d0666d671"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Data Prometida :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="400" y="42" width="48" height="15" uuid="e67adf12-94bb-4a8c-84e6-0c87c76f315f"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10" isBold="true"/>
+					<paragraph lineSpacing="1_1_2"/>
+				</textElement>
+				<text><![CDATA[Situação :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="451" y="17" width="87" height="18" uuid="a7fd6751-55c0-43c4-8a8e-2a252c51a5d1"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{numero}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="449" y="42" width="90" height="15" uuid="af720e45-95ce-4c90-820f-0629ddd7dfb9"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{status}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="125" y="70" width="100" height="18" uuid="87ec01af-4160-4ef0-8195-50a40e4ea123"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{data_entrada}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="380" y="70" width="100" height="18" uuid="dd32f98e-92dc-43fc-8131-12a7d5f9b731"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle" rotation="None" markup="html">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{data_saida}]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="14" y="7" width="88" height="61" uuid="b9418366-4719-4502-89e7-a8748b7d7efb"/>
+				<imageExpression><![CDATA["C:/OrdemServico/sistema/imagens/W2.png"]]></imageExpression>
+			</image>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="70" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="551" height="20" uuid="0e34ddd8-3b26-48c3-a122-d2bc01c68b3f"/>
+				<box>
+					<topPen lineWidth="0.3"/>
+					<leftPen lineWidth="0.3"/>
+					<bottomPen lineWidth="0.3"/>
+					<rightPen lineWidth="0.3"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Peças]]></text>
+			</staticText>
+			<subreport>
+				<reportElement positionType="Float" x="-20" y="20" width="551" height="15" uuid="2e97d67e-02b1-426e-ac1e-3d3b17fa021b"/>
+				<subreportParameter name="listaPecas">
+					<subreportParameterExpression><![CDATA[$P{listaPecas}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{listaPecas})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["C:/OrdemServico/sistema/relatorio/SubRelatorioPecas.jasper"]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement positionType="Float" x="0" y="35" width="551" height="20" uuid="bb16c4a6-0039-488e-8471-1ecb16a353f5"/>
+				<box>
+					<topPen lineWidth="0.3"/>
+					<leftPen lineWidth="0.3"/>
+					<bottomPen lineWidth="0.3"/>
+					<rightPen lineWidth="0.3"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Serviços]]></text>
+			</staticText>
+			<subreport>
+				<reportElement positionType="Float" x="-20" y="55" width="551" height="15" uuid="d37cc65f-3a3a-48fc-8c36-b2cca532d905"/>
+				<subreportParameter name="listaServico">
+					<subreportParameterExpression><![CDATA[$P{listaServico}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{listaServico})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["C:/OrdemServico/sistema/relatorio/SubRelatorioServico.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<summary>
+		<band height="100" splitType="Prevent">
+			<staticText>
+				<reportElement x="225" y="72" width="100" height="19" uuid="137e01a9-de27-49f7-9db2-5994ea136b85"/>
+				<text><![CDATA[Assinatura do Cliente]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="8" y="70" width="536" height="2" uuid="395e3911-bfc1-4670-90cb-e4dfaaeaa637"/>
+				<graphicElement>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="0" y="10" width="550" height="20" uuid="0db54a2e-3392-42f8-a986-923bd801e88a"/>
+				<graphicElement>
+					<pen lineColor="#5C5A5A"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="1" y="10" width="70" height="20" forecolor="#000000" uuid="03e93375-d5ad-4326-96c2-12c8d430d9b2"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Valor Peças :]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="72" y="10" width="84" height="20" uuid="61aff2bc-22a2-4417-9702-870512973252"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{valorPecas}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="210" y="10" width="91" height="20" uuid="fecfae67-b759-4372-869e-c95768023c99"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Valor Serviços :]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="301" y="10" width="70" height="20" uuid="8128409e-6cd0-4385-8ac4-78314bf47d69"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{valorServico}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="395" y="10" width="71" height="20" uuid="bb47bc81-83bc-4c39-89c0-31647e8c59d7"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Valor Total :]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="468" y="10" width="70" height="20" uuid="d1423639-bde7-432f-be46-57015b75a79c"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{valorTotal}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>
