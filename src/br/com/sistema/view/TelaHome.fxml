@@ -1,0 +1,538 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="telaDinamica" prefHeight="667.0" prefWidth="1192.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.sistema.controll.TelaHome">
+
+   <!-- ==================== TOP: MenuBar ==================== -->
+   <top>
+      <HBox prefHeight="50.0" prefWidth="1192.0" style="-fx-background-color: #1172A0;">
+         <children>
+            <MenuBar opacity="0.97" prefHeight="50.0" prefWidth="1192.0" style="-fx-background-color: #1A8BC4;">
+               <menus>
+                  <Menu mnemonicParsing="false" text="Confirgurações">
+                     <items>
+                        <MenuItem fx:id="menuEmpresa" mnemonicParsing="false" text="Empresa" />
+                        <MenuItem fx:id="menuFuncionario" mnemonicParsing="false" text="Funcionario" />
+                        <MenuItem fx:id="menuUsuario" mnemonicParsing="false" text="Usuario" />
+                        <MenuItem fx:id="menuClientes" mnemonicParsing="false" text="Clientes" />
+                     </items>
+                     <graphic>
+                        <ImageView fitHeight="39.0" fitWidth="37.0">
+                           <image><Image url="@../icones/6208_32x32.png" /></image>
+                        </ImageView>
+                     </graphic>
+                  </Menu>
+                  <Menu fx:id="menuItens" mnemonicParsing="false" text="Itens">
+                     <items>
+                        <MenuItem fx:id="menuNovoItem" mnemonicParsing="false" text="Novo Item" />
+                        <MenuItem fx:id="menuEditarItem" mnemonicParsing="false" text="Editar Item" />
+                     </items>
+                     <graphic>
+                        <ImageView fitHeight="39.0" fitWidth="33.0">
+                           <image><Image url="@../icones/formulari.png" /></image>
+                        </ImageView>
+                     </graphic>
+                  </Menu>
+                  <Menu mnemonicParsing="false" text="Veiculo">
+                     <items>
+                        <MenuItem fx:id="menuNovoVeiculo" mnemonicParsing="false" text="Novo Veiculo" />
+                        <MenuItem fx:id="menuEditarVeiculo" mnemonicParsing="false" text="Editar Resp.(Dono Veiculo)" />
+                        <MenuItem fx:id="menuEditarDadosVeiculo" mnemonicParsing="false" text="Editar Dados Veiculo" />
+                     </items>
+                     <graphic>
+                        <ImageView fitHeight="38.0" fitWidth="46.0">
+                           <image><Image url="@../icones/icone-veiculos.png" /></image>
+                        </ImageView>
+                     </graphic>
+                  </Menu>
+                  <Menu mnemonicParsing="false" text="Peças">
+                     <items>
+                        <MenuItem fx:id="menuAdicionarPeca" mnemonicParsing="false" text="Adicionar Peça" />
+                        <MenuItem fx:id="menuRemoverPeca" mnemonicParsing="false" text="Remover Peça" />
+                     </items>
+                     <graphic>
+                        <ImageView fitHeight="38.0" fitWidth="31.0">
+                           <image><Image url="@../icones/andy-tools-hammer-spanner-clip-art-53759.jpg" /></image>
+                        </ImageView>
+                     </graphic>
+                  </Menu>
+                  <Menu mnemonicParsing="false" text="Serviços">
+                     <items>
+                        <MenuItem fx:id="menuAdicionarServico" mnemonicParsing="false" text="Adicionar Serviço" />
+                        <MenuItem fx:id="menuExcluirServico" mnemonicParsing="false" text="Excluir Serviço" />
+                     </items>
+                     <graphic>
+                        <ImageView fitHeight="39.0" fitWidth="40.0">
+                           <image><Image url="@../icones/ordem%20de%20servico.jpg" /></image>
+                        </ImageView>
+                     </graphic>
+                  </Menu>
+                  <Menu mnemonicParsing="false" text="Orçamento">
+                     <items>
+                        <MenuItem fx:id="menuNovoOrcamento" mnemonicParsing="false" text="Novo Orçamento" />
+                        <MenuItem fx:id="menuAprovarOrcamento" mnemonicParsing="false" text="Aprovar Orçamento" />
+                        <MenuItem fx:id="menuEditarOrcamento" mnemonicParsing="false" text="Editar Orçamento" />
+                        <MenuItem fx:id="menuCancelarOrcamento" mnemonicParsing="false" text="Cancelar Orçamento" />
+                     </items>
+                     <graphic>
+                        <ImageView fitHeight="38.0" fitWidth="38.0">
+                           <image><Image url="@../icones/1055_128x128.png" /></image>
+                        </ImageView>
+                     </graphic>
+                  </Menu>
+                  <Menu mnemonicParsing="false" text="Ordem Serviço">
+                     <items>
+                        <MenuItem fx:id="menuNovaOs" mnemonicParsing="false" text="Nova O.S." />
+                        <MenuItem fx:id="menuAprovarOs" mnemonicParsing="false" text="Aprovar/Fechar O.S." />
+                        <MenuItem fx:id="menuEditarOs" mnemonicParsing="false" text="Editar O.S." />
+                        <MenuItem fx:id="menuVoltarOs" mnemonicParsing="false" text="Voltar O.S." />
+                        <MenuItem fx:id="menuCancelarOs" mnemonicParsing="false" text="Cancelar O.S." />
+                     </items>
+                     <graphic>
+                        <ImageView fitHeight="40.0" fitWidth="35.0">
+                           <image><Image url="@../icones/8271_128x128.png" /></image>
+                        </ImageView>
+                     </graphic>
+                  </Menu>
+                  <Menu mnemonicParsing="false" text="Relatórios">
+                     <items>
+                        <MenuItem fx:id="menuRelatorioDespesas" mnemonicParsing="false" text="Relatorio Contas Pagar" />
+                        <MenuItem fx:id="menuRelatorioPagamento" mnemonicParsing="false" text="Relatorio Contas Receber" />
+                        <MenuItem fx:id="menuRelatorioServico" mnemonicParsing="false" text="Relatorio Serviços" />
+                        <MenuItem fx:id="menuRelatorioPecas" mnemonicParsing="false" text="Relatorio Peças" />
+                     </items>
+                     <graphic>
+                        <ImageView fitHeight="40.0" fitWidth="37.0">
+                           <image><Image url="@../icones/images.jpg" /></image>
+                        </ImageView>
+                     </graphic>
+                  </Menu>
+                  <Menu mnemonicParsing="false" text="Agenda ">
+                     <items>
+                        <MenuItem fx:id="menuAgenda" mnemonicParsing="false" text="Agenda de Serviços" />
+                     </items>
+                     <graphic>
+                        <ImageView fitHeight="40.0" fitWidth="39.0">
+                           <image><Image url="@../icones/6614_128x128.png" /></image>
+                        </ImageView>
+                     </graphic>
+                  </Menu>
+                  <Menu mnemonicParsing="false" text="Imprimir">
+                     <graphic>
+                        <ImageView fitHeight="40.0" fitWidth="36.0">
+                           <image><Image url="@../icones/1310556350_Printer.png" /></image>
+                        </ImageView>
+                     </graphic>
+                     <items>
+                        <MenuItem fx:id="menuImprimir" mnemonicParsing="false" text="Imprimir" />
+                     </items>
+                  </Menu>
+               </menus>
+            </MenuBar>
+         </children>
+      </HBox>
+   </top>
+
+   <!-- ==================== CENTER: TabPane principal ==================== -->
+   <center>
+      <AnchorPane>
+         <children>
+            <TabPane tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+               <tabs>
+
+                  <!-- TAB: Lista -->
+                  <Tab fx:id="tabLista" text="Lista">
+                     <content>
+                        <AnchorPane>
+                           <children>
+                              <TableView fx:id="tblLista" prefHeight="615.0" prefWidth="1192.0" AnchorPane.bottomAnchor="23.0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+                                 <columns>
+                                    <TableColumn fx:id="clnNumero" prefWidth="59.0" text="Numero" />
+                                    <TableColumn fx:id="clnCliente" prefWidth="277.0" text="Cliente" />
+                                    <TableColumn fx:id="clnServico" prefWidth="110.0" text="Serviço" />
+                                    <TableColumn fx:id="clnVeiculo" prefWidth="255.0" text="Veiculo" />
+                                    <TableColumn fx:id="clnChassis" prefWidth="177.0" text="Chassis" />
+                                    <TableColumn fx:id="clnPlaca" prefWidth="89.0" text="Placa" />
+                                    <TableColumn fx:id="clnDataEntrada" prefWidth="97.0" text="Data Entrada" />
+                                    <TableColumn fx:id="clnDataPrometida" prefWidth="100.0" text="Data Prometida" />
+                                 </columns>
+                              </TableView>
+                           </children>
+                        </AnchorPane>
+                     </content>
+                  </Tab>
+
+                  <!-- TAB: Peças/Serviço -->
+                  <Tab text="Peças/Serviço">
+                     <content>
+                        <!-- VBox principal: tabelas no CENTER, rodapé no BOTTOM -->
+                        <VBox style="-fx-background-color: #E8F4FB;">
+                           <children>
+
+                              <!-- Cabeçalhos das seções -->
+                              <HBox prefHeight="28.0" style="-fx-background-color: #1A8BC4; -fx-padding: 4 8 4 8; -fx-spacing: 0;">
+                                 <children>
+                                    <Label maxWidth="1.7976931348623157E308" style="-fx-font-weight: bold; -fx-font-size: 12px;" text="⚙  PEÇAS" textFill="WHITE" HBox.hgrow="ALWAYS">
+                                       <font><Font name="Arial Bold" size="12.0" /></font>
+                                    </Label>
+                                    <Label maxWidth="1.7976931348623157E308" style="-fx-font-weight: bold; -fx-font-size: 12px;" text="🔧  SERVIÇOS" textFill="WHITE" HBox.hgrow="ALWAYS">
+                                       <font><Font name="Arial Bold" size="12.0" /></font>
+                                    </Label>
+                                 </children>
+                              </HBox>
+
+                              <!-- HBox com as duas tabelas lado a lado 50/50 -->
+                              <HBox prefHeight="260.0" spacing="4.0" style="-fx-padding: 0 4 0 4;" VBox.vgrow="ALWAYS">
+                                 <children>
+                                    <!-- Tabela de Peças - 50% -->
+                                    <TableView fx:id="tblPecas" prefHeight="260.0" HBox.hgrow="ALWAYS">
+                                       <columns>
+                                          <TableColumn fx:id="clnCodigoTelaPecas" prefWidth="75.0" text="Codigo" />
+                                          <TableColumn fx:id="clnProdutoTelaPecas" prefWidth="180.0" text="Produto" />
+                                          <TableColumn fx:id="clnQtdeTelaPecas" prefWidth="60.0" text="Qtde" />
+                                          <TableColumn fx:id="clnValorUniTelaPecas" prefWidth="80.0" text="Valor Uni." />
+                                          <TableColumn fx:id="clnValorTotalTelaPecas" prefWidth="100.0" text="Valor Total" />
+                                       </columns>
+                                    </TableView>
+
+                                    <!-- Separador vertical -->
+                                    <VBox prefWidth="2.0" style="-fx-background-color: #1A8BC4;" />
+
+                                    <!-- Tabela de Serviço - 50% -->
+                                    <TableView fx:id="tblServico" prefHeight="260.0" HBox.hgrow="ALWAYS">
+                                       <columns>
+                                          <TableColumn fx:id="clnFuncionarioTelaServico" prefWidth="120.0" text="Tecnico" />
+                                          <TableColumn fx:id="clnDescricaoTelaServico" prefWidth="220.0" text="Descrição" />
+                                          <TableColumn fx:id="clnValorTelaServico" prefWidth="100.0" text="Valor" />
+                                       </columns>
+                                    </TableView>
+                                 </children>
+                              </HBox>
+
+                              <!-- Rodapé: botões + totais -->
+                              <HBox alignment="CENTER_LEFT" prefHeight="50.0" style="-fx-background-color: #1A8BC4; -fx-padding: 6 12 6 12; -fx-spacing: 8; -fx-border-color: #1172A0; -fx-border-width: 1 0 0 0;">
+                                 <children>
+                                    <!-- Grupo Peças -->
+                                    <Button fx:id="btnEditarPeca" mnemonicParsing="false" prefHeight="32.0" prefWidth="80.0" style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A8BC4; -fx-font-weight: bold; -fx-background-radius: 4; -fx-cursor: hand;" text="✏ Editar">
+                                       <font><Font name="Arial Bold" size="11.0" /></font>
+                                    </Button>
+                                    <Button fx:id="btnExcluirPeca" mnemonicParsing="false" prefHeight="32.0" prefWidth="80.0" style="-fx-background-color: #E05252; -fx-text-fill: WHITE; -fx-font-weight: bold; -fx-background-radius: 4; -fx-cursor: hand;" text="🗑 Excluir">
+                                       <font><Font name="Arial Bold" size="11.0" /></font>
+                                    </Button>
+                                    <Label text="Valor Peças: R$" textFill="WHITE">
+                                       <font><Font name="Arial Bold" size="13.0" /></font>
+                                    </Label>
+                                    <Label fx:id="lblValorTotalPecas" prefHeight="23.0" prefWidth="80.0" textFill="#DFFAFA">
+                                       <font><Font name="Arial Bold" size="14.0" /></font>
+                                    </Label>
+
+                                    <!-- Separador central -->
+                                    <HBox HBox.hgrow="ALWAYS" />
+
+                                    <!-- Valor Total centralizado -->
+                                    <Label text="Valor Total: R$" textFill="WHITE">
+                                       <font><Font name="Arial Bold" size="13.0" /></font>
+                                    </Label>
+                                    <TextField fx:id="txtValorTotalPecasServico" prefHeight="28.0" prefWidth="100.0" style="-fx-background-color: #DFFAFA; -fx-font-weight: bold; -fx-font-size: 13px;">
+                                       <font><Font name="Arial Bold" size="13.0" /></font>
+                                    </TextField>
+
+                                    <!-- Separador central -->
+                                    <HBox HBox.hgrow="ALWAYS" />
+
+                                    <!-- Grupo Serviço -->
+                                    <Label text="Valor Serviço: R$" textFill="WHITE">
+                                       <font><Font name="Arial Bold" size="13.0" /></font>
+                                    </Label>
+                                    <Label fx:id="lblValorTotalServico" prefHeight="23.0" prefWidth="80.0" textFill="#DFFAFA">
+                                       <font><Font name="Arial Bold" size="14.0" /></font>
+                                    </Label>
+                                    <Button fx:id="btnEditarServico" mnemonicParsing="false" prefHeight="32.0" prefWidth="80.0" style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A8BC4; -fx-font-weight: bold; -fx-background-radius: 4; -fx-cursor: hand;" text="✏ Editar">
+                                       <font><Font name="Arial Bold" size="11.0" /></font>
+                                    </Button>
+                                    <Button fx:id="btnExcluirServico" mnemonicParsing="false" prefHeight="32.0" prefWidth="80.0" style="-fx-background-color: #E05252; -fx-text-fill: WHITE; -fx-font-weight: bold; -fx-background-radius: 4; -fx-cursor: hand;" text="🗑 Excluir">
+                                       <font><Font name="Arial Bold" size="11.0" /></font>
+                                    </Button>
+                                 </children>
+                              </HBox>
+
+                           </children>
+                        </VBox>
+                     </content>
+                  </Tab>
+
+                  <!-- TAB: Cliente -->
+                  <Tab text="Cliente">
+                     <content>
+                        <AnchorPane>
+                           <children>
+                              <AnchorPane AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+                                 <children>
+                                    <TabPane tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+                                       <tabs>
+                                          <Tab text="Dados Pessoais">
+                                             <content>
+                                                <AnchorPane style="-fx-background-color: #F8F8FF;">
+                                                   <children>
+                                                      <!-- GridPane dados pessoais coluna 1 -->
+                                                      <GridPane layoutX="14.0" layoutY="28.0" prefHeight="180.0" prefWidth="376.0">
+                                                         <columnConstraints>
+                                                            <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="203.0" minWidth="10.0" prefWidth="92.0" />
+                                                            <ColumnConstraints hgrow="SOMETIMES" maxWidth="349.0" minWidth="10.0" prefWidth="284.0" />
+                                                         </columnConstraints>
+                                                         <rowConstraints>
+                                                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                         </rowConstraints>
+                                                         <children>
+                                                            <Label text="Nome : "><font><Font name="Arial" size="14.0" /></font></Label>
+                                                            <Label text="Cpf/Cnpj :" GridPane.rowIndex="1"><font><Font name="Arial" size="14.0" /></font></Label>
+                                                            <Label text="RG :" GridPane.rowIndex="2"><font><Font name="Arial" size="14.0" /></font></Label>
+                                                            <Label text="Data Nasc. :" GridPane.rowIndex="3"><font><Font name="Arial" size="14.0" /></font></Label>
+                                                            <Label text="Sexo :" GridPane.rowIndex="4"><font><Font name="Arial" size="14.0" /></font></Label>
+                                                            <Label fx:id="lblNome" prefHeight="17.0" prefWidth="346.0" GridPane.columnIndex="1"><font><Font name="Times New Roman Bold" size="14.0" /></font></Label>
+                                                            <Label fx:id="lblCpfCnpj" prefHeight="17.0" prefWidth="350.0" GridPane.columnIndex="1" GridPane.rowIndex="1"><font><Font name="Times New Roman Bold" size="14.0" /></font></Label>
+                                                            <Label fx:id="lblRg" prefHeight="17.0" prefWidth="350.0" GridPane.columnIndex="1" GridPane.rowIndex="2"><font><Font name="Times New Roman Bold" size="14.0" /></font></Label>
+                                                            <Label fx:id="lblDataNascimento" prefHeight="17.0" prefWidth="363.0" GridPane.columnIndex="1" GridPane.rowIndex="3"><font><Font name="Times New Roman Bold" size="14.0" /></font></Label>
+                                                            <Label fx:id="lblSexo" prefHeight="17.0" prefWidth="356.0" GridPane.columnIndex="1" GridPane.rowIndex="4"><font><Font name="Times New Roman Bold" size="14.0" /></font></Label>
+                                                         </children>
+                                                      </GridPane>
+                                                      <!-- GridPane endereço coluna 2 -->
+                                                      <GridPane layoutX="426.0" layoutY="28.0" prefHeight="180.0" prefWidth="348.0">
+                                                         <columnConstraints>
+                                                            <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="130.0" minWidth="10.0" prefWidth="83.0" />
+                                                            <ColumnConstraints hgrow="SOMETIMES" maxWidth="286.0" minWidth="10.0" prefWidth="265.0" />
+                                                         </columnConstraints>
+                                                         <rowConstraints>
+                                                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                         </rowConstraints>
+                                                         <children>
+                                                            <Label text="Endereço :"><font><Font name="Arial" size="14.0" /></font></Label>
+                                                            <Label text="Numero :" GridPane.rowIndex="1"><font><Font name="Arial" size="14.0" /></font></Label>
+                                                            <Label text="Bairro :" GridPane.rowIndex="2"><font><Font name="Arial" size="14.0" /></font></Label>
+                                                            <Label text="Cep :" GridPane.rowIndex="3"><font><Font name="Arial" size="14.0" /></font></Label>
+                                                            <Label text="Cidade :" GridPane.rowIndex="4"><font><Font name="Arial" size="14.0" /></font></Label>
+                                                            <Label text="Estado :" GridPane.rowIndex="5"><font><Font name="Arial" size="14.0" /></font></Label>
+                                                            <Label fx:id="lblRua" prefHeight="17.0" prefWidth="284.0" GridPane.columnIndex="1"><font><Font name="Times New Roman Bold" size="14.0" /></font></Label>
+                                                            <Label fx:id="lblNumero" prefHeight="17.0" prefWidth="293.0" GridPane.columnIndex="1" GridPane.rowIndex="1"><font><Font name="Times New Roman Bold" size="14.0" /></font></Label>
+                                                            <Label fx:id="lblBairro" prefHeight="17.0" prefWidth="285.0" GridPane.columnIndex="1" GridPane.rowIndex="2"><font><Font name="Times New Roman Bold" size="14.0" /></font></Label>
+                                                            <Label fx:id="lblCep" prefHeight="17.0" prefWidth="289.0" GridPane.columnIndex="1" GridPane.rowIndex="3"><font><Font name="Times New Roman Bold" size="14.0" /></font></Label>
+                                                            <Label fx:id="lblCidade" prefHeight="17.0" prefWidth="290.0" GridPane.columnIndex="1" GridPane.rowIndex="4"><font><Font name="Times New Roman Bold" size="14.0" /></font></Label>
+                                                            <Label fx:id="lblEstado" prefHeight="17.0" prefWidth="297.0" GridPane.columnIndex="1" GridPane.rowIndex="5"><font><Font name="Times New Roman Bold" size="14.0" /></font></Label>
+                                                         </children>
+                                                      </GridPane>
+                                                      <!-- GridPane contatos coluna 3 -->
+                                                      <GridPane layoutX="792.0" layoutY="28.0" prefHeight="180.0" prefWidth="365.0">
+                                                         <columnConstraints>
+                                                            <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="138.0" minWidth="0.0" prefWidth="126.0" />
+                                                            <ColumnConstraints hgrow="SOMETIMES" maxWidth="330.0" minWidth="10.0" prefWidth="242.0" />
+                                                         </columnConstraints>
+                                                         <rowConstraints>
+                                                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                            <RowConstraints maxHeight="31.0" minHeight="10.0" prefHeight="31.0" vgrow="SOMETIMES" />
+                                                            <RowConstraints maxHeight="44.0" minHeight="5.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                            <RowConstraints maxHeight="55.0" minHeight="10.0" prefHeight="29.0" vgrow="SOMETIMES" />
+                                                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                         </rowConstraints>
+                                                         <children>
+                                                            <Label text="Tel.Comercial :"><font><Font name="Arial" size="14.0" /></font></Label>
+                                                            <Label text="Tel.Celular :" GridPane.rowIndex="1"><font><Font name="Arial" size="14.0" /></font></Label>
+                                                            <Label text="Tel.Residencial :" GridPane.rowIndex="2"><font><Font name="Arial" size="14.0" /></font></Label>
+                                                            <Label text="Tel.Whatsapp :" GridPane.rowIndex="3"><font><Font name="Arial" size="14.0" /></font></Label>
+                                                            <Label text="Email :" GridPane.rowIndex="4"><font><Font name="Arial" size="14.0" /></font></Label>
+                                                            <Label text="Email NFS :" GridPane.rowIndex="5"><font><Font name="Arial" size="14.0" /></font></Label>
+                                                            <Label fx:id="lblTelComercial" prefHeight="17.0" prefWidth="331.0" GridPane.columnIndex="1"><font><Font name="Times New Roman Bold" size="14.0" /></font></Label>
+                                                            <Label fx:id="lblTelCelular" prefHeight="17.0" prefWidth="331.0" GridPane.columnIndex="1" GridPane.rowIndex="1"><font><Font name="Times New Roman Bold" size="14.0" /></font></Label>
+                                                            <Label fx:id="lblTelResidencial" prefHeight="17.0" prefWidth="331.0" GridPane.columnIndex="1" GridPane.rowIndex="2"><font><Font name="Times New Roman Bold" size="14.0" /></font></Label>
+                                                            <Label fx:id="lblTelWhatsapp" prefHeight="17.0" prefWidth="331.0" GridPane.columnIndex="1" GridPane.rowIndex="3"><font><Font name="Times New Roman Bold" size="14.0" /></font></Label>
+                                                            <Label fx:id="lblEmail" prefHeight="17.0" prefWidth="331.0" GridPane.columnIndex="1" GridPane.rowIndex="4"><font><Font name="Times New Roman Bold" size="14.0" /></font></Label>
+                                                            <Label fx:id="lblEmailNfs" prefHeight="17.0" prefWidth="331.0" GridPane.columnIndex="1" GridPane.rowIndex="5"><font><Font name="Times New Roman Bold" size="14.0" /></font></Label>
+                                                         </children>
+                                                      </GridPane>
+                                                   </children>
+                                                </AnchorPane>
+                                             </content>
+                                          </Tab>
+                                       </tabs>
+                                    </TabPane>
+                                 </children>
+                              </AnchorPane>
+                           </children>
+                        </AnchorPane>
+                     </content>
+                  </Tab>
+
+                  <!-- TAB: Veiculo -->
+                  <Tab text="Veiculo">
+                     <content>
+                        <AnchorPane>
+                           <children>
+                              <AnchorPane style="-fx-background-color: #F8F8FF;" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+                                 <children>
+                                    <!-- GridPane Veiculo coluna 1 -->
+                                    <GridPane layoutX="14.0" layoutY="52.0" prefHeight="124.0" prefWidth="230.0">
+                                       <columnConstraints>
+                                          <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="155.0" minWidth="10.0" prefWidth="73.0" />
+                                          <ColumnConstraints hgrow="SOMETIMES" maxWidth="277.0" minWidth="10.0" prefWidth="157.0" />
+                                       </columnConstraints>
+                                       <rowConstraints>
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints maxHeight="41.0" minHeight="10.0" prefHeight="33.0" vgrow="SOMETIMES" />
+                                          <RowConstraints maxHeight="31.0" minHeight="10.0" prefHeight="29.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                       </rowConstraints>
+                                       <children>
+                                          <Label text="Modelo :"><font><Font name="Arial" size="14.0" /></font></Label>
+                                          <Label text="Motor :" GridPane.rowIndex="1"><font><Font name="Arial" size="14.0" /></font></Label>
+                                          <Label text="Cor :" GridPane.rowIndex="2"><font><Font name="Arial" size="14.0" /></font></Label>
+                                          <Label text="Placa :" GridPane.rowIndex="3"><font><Font name="Arial" size="14.0" /></font></Label>
+                                          <Label fx:id="lblModelo" prefHeight="17.0" prefWidth="278.0" GridPane.columnIndex="1"><font><Font name="Arial Bold" size="14.0" /></font></Label>
+                                          <Label fx:id="lblMarca" prefHeight="17.0" prefWidth="273.0" GridPane.columnIndex="1" GridPane.rowIndex="1"><font><Font name="Arial Bold" size="14.0" /></font></Label>
+                                          <Label fx:id="lblCor" prefHeight="17.0" prefWidth="271.0" GridPane.columnIndex="1" GridPane.rowIndex="2"><font><Font name="Arial Bold" size="14.0" /></font></Label>
+                                          <Label fx:id="lblPlaca" prefHeight="17.0" prefWidth="276.0" GridPane.columnIndex="1" GridPane.rowIndex="3"><font><Font name="Arial Bold" size="14.0" /></font></Label>
+                                       </children>
+                                    </GridPane>
+                                    <!-- GridPane Veiculo coluna 2 -->
+                                    <GridPane layoutX="353.0" layoutY="54.0" prefHeight="120.0" prefWidth="369.0">
+                                       <columnConstraints>
+                                          <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="142.0" minWidth="0.0" prefWidth="142.0" />
+                                          <ColumnConstraints hgrow="SOMETIMES" maxWidth="243.0" minWidth="10.0" prefWidth="227.0" />
+                                       </columnConstraints>
+                                       <rowConstraints>
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                       </rowConstraints>
+                                       <children>
+                                          <Label text="Ano/Modelo :"><font><Font name="Arial" size="14.0" /></font></Label>
+                                          <Label text="Numero Chassis :" GridPane.rowIndex="1"><font><Font name="Arial" size="14.0" /></font></Label>
+                                          <Label text="Tipo Combustivel :" GridPane.rowIndex="2"><font><Font name="Arial" size="14.0" /></font></Label>
+                                          <Label text="Kilometragem :" GridPane.rowIndex="3"><font><Font name="Arial" size="14.0" /></font></Label>
+                                          <Label fx:id="lblAno" prefHeight="17.0" prefWidth="217.0" GridPane.columnIndex="1"><font><Font name="Arial Bold" size="14.0" /></font></Label>
+                                          <Label fx:id="lblChassis" prefHeight="17.0" prefWidth="222.0" GridPane.columnIndex="1" GridPane.rowIndex="1"><font><Font name="Arial Bold" size="14.0" /></font></Label>
+                                          <Label fx:id="lblCombustivel" prefHeight="17.0" prefWidth="234.0" GridPane.columnIndex="1" GridPane.rowIndex="2"><font><Font name="Arial Bold" size="14.0" /></font></Label>
+                                          <Label fx:id="lblKm" prefHeight="17.0" prefWidth="217.0" GridPane.columnIndex="1" GridPane.rowIndex="3"><font><Font name="Arial Bold" size="14.0" /></font></Label>
+                                       </children>
+                                    </GridPane>
+                                 </children>
+                              </AnchorPane>
+                           </children>
+                        </AnchorPane>
+                     </content>
+                  </Tab>
+
+               </tabs>
+            </TabPane>
+         </children>
+      </AnchorPane>
+   </center>
+
+   <!-- ==================== BOTTOM: Filtros + Status ==================== -->
+   <bottom>
+      <VBox style="-fx-background-color: #1A8BC4; -fx-border-color: #1172A0; -fx-border-width: 2 0 0 0;">
+         <children>
+
+            <!-- Linha 1: Observação OS -->
+            <HBox alignment="CENTER_LEFT" prefHeight="35.0" style="-fx-padding: 4 8 0 8; -fx-spacing: 8; -fx-background-color: #1A8BC4;">
+               <children>
+                  <Label text="Observação Ordem Serviço :" textFill="WHITE">
+                     <font><Font name="Arial" size="14.0" /></font>
+                  </Label>
+                  <TextField fx:id="txtObservacao" prefHeight="25.0" prefWidth="988.0" style="-fx-background-color: #DFFAFA;" HBox.hgrow="ALWAYS" />
+               </children>
+            </HBox>
+
+            <!-- Linha 2: Tipo + Situação -->
+            <HBox alignment="CENTER_LEFT" prefHeight="35.0" style="-fx-padding: 4 8 0 8; -fx-spacing: 8; -fx-background-color: #1172A0;">
+               <children>
+                  <Label text="Tipo :" textFill="WHITE">
+                     <font><Font name="Arial" size="14.0" /></font>
+                  </Label>
+                  <ComboBox fx:id="cmbOrcamentoOS" prefHeight="25.0" prefWidth="129.0" promptText="Selecione">
+                     <cursor><Cursor fx:constant="TEXT" /></cursor>
+                  </ComboBox>
+                  <Label text="Situação :" textFill="WHITE">
+                     <font><Font name="Arial" size="14.0" /></font>
+                  </Label>
+                  <ComboBox fx:id="cmbAbertoFechado" prefHeight="25.0" prefWidth="129.0" promptText="Selecione">
+                     <cursor><Cursor fx:constant="TEXT" /></cursor>
+                  </ComboBox>
+               </children>
+            </HBox>
+
+            <!-- Linha 3: Buscar -->
+            <HBox alignment="CENTER_LEFT" prefHeight="35.0" style="-fx-padding: 4 8 0 8; -fx-spacing: 8; -fx-background-color: #1A8BC4;">
+               <children>
+                  <Label text="Buscar :" textFill="WHITE">
+                     <font><Font name="Arial" size="14.0" /></font>
+                  </Label>
+                  <ComboBox fx:id="cmbBuscar" prefHeight="25.0" prefWidth="129.0" promptText="Selecione">
+                     <cursor><Cursor fx:constant="TEXT" /></cursor>
+                  </ComboBox>
+                  <TextField fx:id="txtBuscar" prefHeight="25.0" prefWidth="364.0" style="-fx-background-color: #DFFAFA;" HBox.hgrow="ALWAYS" />
+                  <Button fx:id="btnPesquisar" mnemonicParsing="false" prefHeight="28.0" prefWidth="90.0" style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A8BC4; -fx-font-weight: bold; -fx-background-radius: 4; -fx-cursor: hand;" text="🔍 Pesquisar">
+                     <font><Font name="Arial Bold" size="11.0" /></font>
+                  </Button>
+               </children>
+            </HBox>
+
+            <!-- Linha 4: Status bar (copyright + usuário + data + hora) -->
+            <HBox alignment="CENTER_LEFT" prefHeight="30.0" style="-fx-padding: 2 8 4 8; -fx-spacing: 20; -fx-background-color: #1172A0; -fx-border-color: #0D5A80; -fx-border-width: 1 0 0 0;">
+               <children>
+                  <VBox alignment="CENTER_LEFT" />
+                  <Label style="-fx-padding: 0 0 0 80;" text="Usuario :" textFill="WHITE">
+                     <font><Font name="Arial" size="14.0" /></font>
+                  </Label>
+                  <Label fx:id="lblUsuario" prefHeight="23.0" prefWidth="129.0" textFill="#DFFAFA">
+                     <font><Font name="Arial Bold" size="14.0" /></font>
+                  </Label>
+                  <Label text="Data :" textFill="WHITE">
+                     <font><Font name="Arial" size="14.0" /></font>
+                  </Label>
+                  <Label fx:id="lblData" prefHeight="23.0" prefWidth="78.0" textFill="#DFFAFA">
+                     <font><Font name="Arial Bold" size="14.0" /></font>
+                  </Label>
+                  <Label fx:id="lblHora" prefHeight="23.0" prefWidth="136.0" textFill="#DFFAFA">
+                     <font><Font name="Arial Bold" size="14.0" /></font>
+                  </Label>
+               </children>
+            </HBox>
+
+         </children>
+      </VBox>
+   </bottom>
+
+</BorderPane>
