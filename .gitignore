@@ -1,0 +1,9 @@
+bin/
+*.class
+config.properties
+*.log
+hs_err_pid*
+*.dat
+backup*.sql
+.openclaude/
+.claude/
